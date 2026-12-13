@@ -345,7 +345,7 @@ function ContenidoPanel({ children }) {
         compacta={barraCompacta}
         onAlternarCompacta={() => alternarBarraCompacta(!barraCompacta)}
       />
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col pb-20 md:pb-0">
         <BarraSuperior onAbrirMenu={() => setMenuAbierto(true)} perfil={perfilSeguro} />
         <main className="flex-1 px-3 py-4 sm:px-5 lg:px-7 lg:py-6">
           <div className="mx-auto w-full max-w-[1600px]">{children}</div>
