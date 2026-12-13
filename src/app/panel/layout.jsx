@@ -9,6 +9,7 @@ import { useConfiguracion } from "@/context/ConfiguracionContext";
 import { useSesion } from "@/context/SesionContext";
 import { solicitarConfiguracion } from "@/lib/api/auth";
 import BarraLateral from "@/components/layout/BarraLateral";
+import NavegacionMovilInferior from "@/components/layout/NavegacionMovilInferior";
 import BarraSuperior from "@/components/layout/BarraSuperior";
 import IndicadorConexion from "@/components/ui/IndicadorConexion";
 import ProveedorDiagnostico from "@/components/proveedores/ProveedorDiagnostico";
@@ -355,6 +356,7 @@ function ContenidoPanel({ children }) {
           dispositivo
         </footer>
       </div>
+      <NavegacionMovilInferior onAbrirMenu={() => setMenuAbierto(true)} />
       <IndicadorConexion />
     </div>
   );
