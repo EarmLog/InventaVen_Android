@@ -16,7 +16,7 @@ export default function NavegacionMovilInferior({ onAbrirMenu }) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Navegación móvil inferior" className="fixed bottom-0 left-0 right-0 z-40 block lg:hidden">
+    <nav aria-label="Navegación móvil inferior" className="fixed bottom-0 left-0 right-0 z-40 block max-w-md mx-auto">
       <div className="mx-2 mb-2 rounded-3xl border border-[var(--borde)] bg-[var(--superficie)]/90 px-3 py-2 shadow-2xl backdrop-blur-xl">
         <div className="flex items-center justify-around">
           {ENLACES_MOVILES.map(({ href, etiqueta, Icono }) => {

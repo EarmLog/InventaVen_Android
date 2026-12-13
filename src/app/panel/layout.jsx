@@ -8,7 +8,7 @@ import { ProveedorTasa, useTasa } from "@/context/TasaContext";
 import { useConfiguracion } from "@/context/ConfiguracionContext";
 import { useSesion } from "@/context/SesionContext";
 import { solicitarConfiguracion } from "@/lib/api/auth";
-import BarraLateral from "@/components/layout/BarraLateral";
+// import BarraLateral
 import NavegacionMovilInferior from "@/components/layout/NavegacionMovilInferior";
 import BarraSuperior from "@/components/layout/BarraSuperior";
 import IndicadorConexion from "@/components/ui/IndicadorConexion";
@@ -332,20 +332,9 @@ function ContenidoPanel({ children }) {
     };
 
   return (
-    <div
-      className={[
-        "min-h-screen transition-[padding] duration-200",
-        barraCompacta ? "lg:pl-20" : "lg:pl-64",
-      ].join(" ")}
-    >
+    <div className="min-h-screen pb-24 bg-[var(--fondo)] max-w-md mx-auto shadow-2xl relative border-x border-[var(--borde)]">
       <ProveedorDiagnostico />
-      <BarraLateral
-        abierto={menuAbierto}
-        onCerrar={() => setMenuAbierto(false)}
-        perfil={perfilSeguro}
-        compacta={barraCompacta}
-        onAlternarCompacta={() => alternarBarraCompacta(!barraCompacta)}
-      />
+{/* BarraLateral eliminada para modo exclusivo movil */}
       <div className="flex min-h-screen flex-col pb-20 md:pb-0">
         <BarraSuperior onAbrirMenu={() => setMenuAbierto(true)} perfil={perfilSeguro} />
         <main className="flex-1 px-3 py-4 sm:px-5 lg:px-7 lg:py-6">
