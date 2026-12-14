@@ -6,8 +6,6 @@ import { ProveedorConfiguracion } from "@/context/ConfiguracionContext";
 import { ProveedorTema } from "@/context/TemaContext";
 import { ProveedorVoz } from "@/context/VozContext";
 import ProveedorPWA from "@/components/ui/ProveedorPWA";
-import ProveedorAccesibilidad from "@/components/proveedores/ProveedorAccesibilidad";
-import InterruptorAumento from "@/components/ui/InterruptorAumento";
 import NarradorAcciones from "@/components/proveedores/NarradorAcciones";
 import NarradorPantalla from "@/components/proveedores/NarradorPantalla";
 import BotonEscucharPantalla from "@/components/ui/BotonEscucharPantalla";
@@ -61,8 +59,6 @@ export default function RootLayout({ children }) {
                 <NarradorPantalla />
                 <BotonEscucharPantalla />
                 <ProveedorPWA />
-                <ProveedorAccesibilidad />
-                <InterruptorAumento />
                 <SesionImpersonada />
                 {children}
                 <Toaster
