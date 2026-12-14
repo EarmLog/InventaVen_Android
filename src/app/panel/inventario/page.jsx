@@ -564,10 +564,6 @@ function ContenidoInventario() {
               <Camera className="h-3.5 w-3.5" />
               Escanear
             </Boton>
-            <Boton variante="secundario" tamano="sm" onClick={() => setQrAbierto(true)}>
-              <QrCode className="h-3.5 w-3.5 text-[var(--primario)]" />
-              QR Móvil
-            </Boton>
             <Boton variante="fantasma" tamano="sm" onClick={abrirNuevo}>
               <PackagePlus className="h-3.5 w-3.5" />
               Nuevo
@@ -581,12 +577,6 @@ function ContenidoInventario() {
           onScan={procesarCodigoEscaneado}
         />
 
-        <ModalEmparejamientoQR
-          abierto={qrAbierto}
-          onCerrar={() => setQrAbierto(false)}
-          onScan={procesarCodigoEscaneado}
-          modo="inventario"
-        />
       </Tarjeta>
 
       {productos.length === 0 ? (

@@ -20,7 +20,6 @@ export default function ModalEscaneoTicket({
   const [texto, setTexto] = useState("");
   const [resultados, setResultados] = useState([]);
   const [analizado, setAnalizado] = useState(false);
-  const [modalQr, setModalQr] = useState(false);
   const [ocrActivo, setOcrActivo] = useState(false);
   const [ocrProgreso, setOcrProgreso] = useState(null);
   const [ocrError, setOcrError] = useState("");
@@ -204,10 +203,6 @@ export default function ModalEscaneoTicket({
               />
             </label>
             <div className="flex flex-wrap justify-end gap-2">
-              <Boton variante="secundario" onClick={() => setModalQr(true)}>
-                <QrCode className="h-4 w-4" />
-                Usar teléfono
-              </Boton>
               <Boton variante="secundario" onClick={() => analizar()}>
                 <FileSearch className="h-4 w-4" />
                 Analizar texto
@@ -284,13 +279,6 @@ export default function ModalEscaneoTicket({
           </Boton>
         </div>
       </div>
-      <ModalEmparejamientoQR
-        abierto={modalQr}
-        onCerrar={() => setModalQr(false)}
-        onScan={agregarTextoEscaneado}
-        cerrarAlEscanear={false}
-        modo="ticket"
-      />
     </Modal>
   );
 }
