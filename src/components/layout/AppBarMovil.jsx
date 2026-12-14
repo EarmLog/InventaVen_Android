@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { DollarSign, Moon, RefreshCw, Sun } from "lucide-react";
+import { DollarSign, Menu, Moon, RefreshCw, Sun } from "lucide-react";
 import { useTasa } from "@/context/TasaContext";
 import { useTema } from "@/context/TemaContext";
 import InterruptorConexion from "@/components/ui/InterruptorConexion";
@@ -22,38 +22,38 @@ const TITULOS = {
   "/panel/configuracion": "Configuración",
 };
 
-function iniciales(nombre) {
-  return String(nombre || "IN")
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((parte) => parte[0]?.toUpperCase())
-    .join("");
-}
-
 /**
  * Barra superior exclusiva para móvil.
- * Sin botón de hamburguesa: la navegación vive en la barra inferior.
+ * - Icono de 3 barras (hamburguesa) a la izquierda que abre el menú.
+ * - Muestra el título de la sección y estado.
  */
-export default function AppBarMovil({ perfil, onAbrirPerfil }) {
+export default function AppBarMovil({ perfil, onAbrirMenu }) {
   const pathname = usePathname();
   const { tasa, cargandoTasa, fechaTasa, refrescarTasa } = useTasa();
   const { tema, alternarTema } = useTema();
 
-  const dias = Number(perfil?.diasLicencia ?? 0);
   const titulo = TITULOS[pathname] || "InventaVen";
 
   return (
     <header className="sticky top-0 z-30 bg-[var(--barra-app)] text-[var(--barra-app-texto)] shadow-md">
       <div className="flex min-h-14 items-center gap-2 px-3 py-2">
+        {/* Botón menú de 3 barras a la izquierda */}
+        <button
+          type="button"
+          onClick={onAbrirMenu}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 transition active:scale-95"
+          aria-label="Abrir menú principal"
+        >
+          <Menu className="h-5 w-5 text-white" strokeWidth={2.4} />
+        </button>
+
         {/* Bloque de título */}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-bold leading-tight tracking-tight">
+          <p className="truncate text-[15px] font-extrabold leading-tight tracking-tight">
             {titulo}
           </p>
           <p className="truncate text-[11px] leading-tight text-white/75">
             {perfil?.nombreNegocio || "Mi negocio"}
-            {dias > 0 ? ` · ${dias} día${dias === 1 ? "" : "s"}` : " · Licencia vencida"}
           </p>
         </div>
 
@@ -99,16 +99,6 @@ export default function AppBarMovil({ perfil, onAbrirPerfil }) {
           ) : (
             <Moon className="h-4 w-4" />
           )}
-        </button>
-
-        {/* Avatar: abre el menú de perfil */}
-        <button
-          type="button"
-          onClick={onAbrirPerfil}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-extrabold text-[var(--primario-fuerte)] transition active:scale-95"
-          aria-label="Abrir menú de perfil"
-        >
-          {iniciales(perfil?.nombreNegocio)}
         </button>
       </div>
     </header>

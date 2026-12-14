@@ -306,10 +306,10 @@ function ContenidoPanel({ children }) {
     <div className="relative min-h-screen bg-[var(--fondo)]">
       <ProveedorDiagnostico />
 
-      {/* Barra superior móvil: título, tasa, conexión, tema y perfil */}
+      {/* Barra superior móvil: menú 3 barras, título, tasa, conexión, tema */}
       <AppBarMovil
         perfil={perfilSeguro}
-        onAbrirPerfil={() => setMenuAbierto(true)}
+        onAbrirMenu={() => setMenuAbierto(true)}
       />
 
       {/* Contenido: ancho de teléfono, con espacio reservado para la barra inferior */}

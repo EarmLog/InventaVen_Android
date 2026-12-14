@@ -29,7 +29,6 @@ import Etiqueta from "@/components/ui/Etiqueta";
 import EstadoVacio from "@/components/ui/EstadoVacio";
 import Modal from "@/components/ui/Modal";
 import ModalEscanerCamara from "@/components/ui/ModalEscanerCamara";
-import ModalEmparejamientoQR from "@/components/ui/ModalEmparejamientoQR";
 import PanelCarrito from "@/components/modules/pos/PanelCarrito";
 import ModalCobro from "@/components/modules/pos/ModalCobro";
 import ModalFactura from "@/components/modules/pos/ModalFactura";
@@ -77,7 +76,6 @@ export default function PaginaPOS() {
   const ajusteIva = useLiveQuery(() => (db ? db.ajustes.get(CLAVES_AJUSTES.IVA_ACTIVO) : null), [], null);
   const ivaActivo = ajusteIva ? ajusteIva.valor === true : false;
   const [escanerAbierto, setEscanerAbierto] = useState(false);
-  const [qrAbierto, setQrAbierto] = useState(false);
   const [recargasAbierto, setRecargasAbierto] = useState(false);
   const [modalPrecios, setModalPrecios] = useState(false);
   const [modalImpresion, setModalImpresion] = useState({ abierto: false, tipo: "impresion" });
@@ -522,13 +520,7 @@ export default function PaginaPOS() {
             onScan={procesarCodigoEscaneado}
           />
 
-          <ModalEmparejamientoQR
-            abierto={qrAbierto}
-            onCerrar={() => setQrAbierto(false)}
-            onScan={procesarCodigoEscaneado}
-            cerrarAlEscanear={false}
-            modo="pos"
-          />
+
 
           {activos.length === 0 ? (
             <Tarjeta>

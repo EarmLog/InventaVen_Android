@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, Boxes, ScanBarcode, Users, Menu } from "lucide-react";
+import { LayoutDashboard, Boxes, ScanBarcode, Users, Menu, Receipt } from "lucide-react";
 import { motion } from "framer-motion";
 
 // Accesos fijos de la barra inferior
@@ -10,6 +10,7 @@ const ENLACES_MOVILES = [
   { href: "/panel", etiqueta: "Panel", Icono: LayoutDashboard },
   { href: "/panel/inventario", etiqueta: "Inventario", Icono: Boxes },
   { href: "/panel/pos", etiqueta: "POS", Icono: ScanBarcode },
+  { href: "/panel/fiscal", etiqueta: "Facturación", Icono: Receipt },
   { href: "/panel/deudas-pendientes", etiqueta: "Deudas", Icono: Users },
 ];
 

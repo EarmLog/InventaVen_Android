@@ -566,91 +566,93 @@ export default function TiendaOnline() {
         </p>
       </div>
 
-      <Tarjeta className="p-4 sm:p-5">
-        <div className="mb-4 flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primario-suave)] text-[var(--primario-fuerte)]">
-            <Store className="h-4 w-4" />
-          </span>
-          <div>
-            <h2 className="text-sm font-bold">Publicación de la tienda</h2>
-            <p className="text-[11px] text-[var(--texto-suave)]">
-              Configura el enlace, publica el catálogo y comparte la tienda.
-            </p>
+      <Tarjeta className="p-4 sm:p-5 overflow-hidden relative">
+        <div className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 rounded-full bg-[var(--primario)]/10 blur-xl pointer-events-none" />
+
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--primario)] text-white shadow-md">
+              <Share2 className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="text-sm font-extrabold tracking-tight">Catálogo Social & Tienda</h2>
+              <p className="text-[11px] text-[var(--texto-suave)]">
+                {urlVisible ? "Tu tienda está activa y lista para compartir." : "Publica tu catálogo para activar el enlace."}
+              </p>
+            </div>
           </div>
+          <Etiqueta variante={urlVisible ? "exito" : "advertencia"}>
+            {urlVisible ? "En línea" : "Borrador"}
+          </Etiqueta>
         </div>
 
         {enlaceInvalido ? (
-          <Alerta tipo="error" titulo="El enlace guardado fue invalidado" className="mb-4">
-            El enlace público ya no está disponible. Renueva el link aquí
-            o publica la tienda de nuevo para generar un acceso válido.
+          <Alerta tipo="error" titulo="El enlace guardado fue invalidado" className="mb-3">
+            Renueva la publicación para generar un nuevo enlace válido.
           </Alerta>
         ) : null}
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="space-y-3">
-            <Boton onClick={publicarTienda} cargando={publicandoTienda} disabled={!slugTienda || !productos.length}>
+        <div className="space-y-3 pt-2">
+          <div className="flex gap-2">
+            <Boton
+              className="flex-1"
+              onClick={publicarTienda}
+              cargando={publicandoTienda}
+              disabled={!slugTienda || !productos.length}
+            >
               <Store className="h-4 w-4" />
-              Publicar cambios
+              {urlVisible ? "Actualizar publicación" : "Publicar catálogo"}
             </Boton>
-            <p className="text-[11px] text-[var(--texto-suave)]">
-              Configura el enlace, el teléfono, las redes, el horario y el stock en esta
-              sección. Publicar actualiza lo que ven tus clientes.
-            </p>
+            {urlVisible && (
+              <Boton
+                variante="secundario"
+                onClick={() => {
+                  navigator.clipboard.writeText(urlVisible);
+                  toast.success("Enlace copiado al portapapeles.");
+                }}
+                title="Copiar enlace"
+              >
+                <Copy className="h-4 w-4" />
+              </Boton>
+            )}
           </div>
 
-          <div className="space-y-3">
-            <div className="space-y-1 rounded-xl border border-[var(--borde)] bg-[var(--superficie-2)] px-3 py-2.5">
-              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--texto-suave)]">
-                <Link2 className="h-3 w-3" />
-                Enlace público
-              </p>
-              <p className="break-all font-mono text-[11px]">
-                {urlVisible || "Todavía no publicaste la tienda."}
-              </p>
-              <p className="text-[10px] text-[var(--texto-tenue)]">
-                Última publicación:{" "}
-                <strong>
-                  {fechaPublicacionTienda
-                    ? formatearFechaHora(fechaPublicacionTienda)
-                    : "todavía no"}
-                </strong>
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--borde)] px-3 py-2.5">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-[var(--texto-suave)]">
-                Compartir
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <Boton
-                  variante="secundario"
-                  tamano="sm"
+          {urlVisible ? (
+            <div className="rounded-2xl border border-[var(--borde)] bg-[var(--superficie-2)] p-3 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span className="text-[var(--texto-suave)]">Compartir en redes</span>
+                <span className="text-[10px] text-[var(--texto-tenue)]">
+                  {fechaPublicacionTienda ? `Publicado ${formatearFechaHora(fechaPublicacionTienda)}` : ""}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
                   onClick={() => compartirTienda("whatsapp")}
-                  disabled={!urlVisible}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--borde)] bg-[var(--superficie)] py-2.5 text-xs font-bold text-[var(--texto)] transition active:scale-95 hover:bg-[var(--superficie-3)]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <MessageCircle className="h-4 w-4 text-emerald-600" />
                   WhatsApp
-                </Boton>
-                <Boton
-                  variante="secundario"
-                  tamano="sm"
+                </button>
+                <button
+                  type="button"
                   onClick={() => compartirTienda("facebook")}
-                  disabled={!urlVisible}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--borde)] bg-[var(--superficie)] py-2.5 text-xs font-bold text-[var(--texto)] transition active:scale-95 hover:bg-[var(--superficie-3)]"
                 >
-                  <Globe className="h-3.5 w-3.5" />
+                  <Globe className="h-4 w-4 text-blue-600" />
                   Facebook
-                </Boton>
-                <Boton
-                  variante="secundario"
-                  tamano="sm"
+                </button>
+                <button
+                  type="button"
                   onClick={() => compartirTienda("x")}
-                  disabled={!urlVisible}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--borde)] bg-[var(--superficie)] py-2.5 text-xs font-bold text-[var(--texto)] transition active:scale-95 hover:bg-[var(--superficie-3)]"
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  X
-                </Boton>
+                  <Send className="h-4 w-4 text-sky-500" />
+                  Compartir
+                </button>
               </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </Tarjeta>
 

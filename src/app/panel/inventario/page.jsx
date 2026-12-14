@@ -43,7 +43,6 @@ import ModalTraslado from "@/components/modules/inventario/ModalTraslado";
 import ModalEliminar from "@/components/modules/inventario/ModalEliminar";
 import ModalDetalleProducto from "@/components/modules/inventario/ModalDetalleProducto";
 import ModalEscanerCamara from "@/components/ui/ModalEscanerCamara";
-import ModalEmparejamientoQR from "@/components/ui/ModalEmparejamientoQR";
 import ModalConfigPapeleria from "@/components/modules/inventario/ModalConfigPapeleria";
 import ModalDuplicados from "@/components/modules/inventario/ModalDuplicados";
 import ModalBuscadorPrecios from "@/components/modules/inventario/ModalBuscadorPrecios";
@@ -157,7 +156,6 @@ function ContenidoInventario() {
   const [productoEliminar, setProductoEliminar] = useState(null);
   const [productoDetalle, setProductoDetalle] = useState(null);
   const [escanerAbierto, setEscanerAbierto] = useState(false);
-  const [qrAbierto, setQrAbierto] = useState(false);
   const [detalleMetrica, setDetalleMetrica] = useState(null);
   const [modalPapeleria, setModalPapeleria] = useState(false);
   const [modalPrecios, setModalPrecios] = useState(false);
