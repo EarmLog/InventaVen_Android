@@ -47,7 +47,7 @@ export default function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/45 p-3 backdrop-blur-md sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-slate-950/50 p-0 backdrop-blur-md sm:items-center sm:p-6"
       onMouseDown={(evento) => {
         if (evento.target === evento.currentTarget && !bloqueado) onCerrar?.();
       }}
@@ -57,7 +57,7 @@ export default function Modal({
     >
       <div
         className={[
-          "animar-modal my-auto w-[95vw] overflow-hidden rounded-2xl border border-[var(--borde)] bg-[var(--superficie)] shadow-2xl",
+          "animar-modal w-full max-h-[90vh] overflow-y-auto rounded-t-3xl border border-[var(--borde)] bg-[var(--superficie)] shadow-2xl sm:my-auto sm:w-[95vw] sm:rounded-2xl",
           ANCHOS[ancho] || ANCHOS.md,
           claseContenido,
         ].join(" ")}

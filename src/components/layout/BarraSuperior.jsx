@@ -80,14 +80,7 @@ export default function BarraSuperior({ onAbrirMenu, perfil }) {
   return (
     <header className="sticky top-0 z-20 border-b border-[var(--borde)] bg-[var(--superficie)]/85 backdrop-blur-xl">
       <div className="flex h-16 items-center gap-2 px-3 sm:px-5 lg:px-7">
-        <button
-          type="button"
-          onClick={onAbrirMenu}
-          className="rounded-xl border border-[var(--borde)] p-2 text-[var(--texto-suave)] transition hover:bg-[var(--superficie-2)] lg:hidden"
-          aria-label="Abrir menú"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+{/* Boton menu hamburguesa superior eliminado para uso exclusivo de navegacion inferior */}
 
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold tracking-tight sm:text-base">
