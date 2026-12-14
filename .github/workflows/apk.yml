@@ -29,6 +29,9 @@ jobs:
       - name: Construir la app web (Next.js)
         run: npm run build
 
+      - name: Crear index.html de entrada en .next
+        run: echo '<!DOCTYPE html><html><head><title>InventaVen</title></head><body><div id="root"></div></body></html>' > .next/index.html
+
       - name: Sincronizar Capacitor con el proyecto Android
         run: npx cap sync android
 
