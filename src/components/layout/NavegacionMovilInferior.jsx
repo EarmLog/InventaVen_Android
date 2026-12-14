@@ -2,23 +2,22 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, Boxes, ScanBarcode, Users, Menu, Receipt } from "lucide-react";
+import { LayoutDashboard, Boxes, ScanBarcode, Receipt, Users } from "lucide-react";
 import { motion } from "framer-motion";
 
-// Accesos fijos de la barra inferior
+// Accesos fijos de la barra inferior en el orden exacto solicitado
 const ENLACES_MOVILES = [
   { href: "/panel", etiqueta: "Panel", Icono: LayoutDashboard },
   { href: "/panel/inventario", etiqueta: "Inventario", Icono: Boxes },
   { href: "/panel/pos", etiqueta: "POS", Icono: ScanBarcode },
-  { href: "/panel/fiscal", etiqueta: "Facturación", Icono: Receipt },
+  { href: "/panel/fiscal", etiqueta: "Caja", Icono: Receipt },
   { href: "/panel/deudas-pendientes", etiqueta: "Deudas", Icono: Users },
 ];
 
 /**
- * Barra de navegación inferior exclusiva para móvil.
- * Iconos minimalistas con etiqueta y píldora activa animada.
+ * Barra de navegación inferior exclusiva para móvil (5 opciones exactas).
  */
-export default function NavegacionMovilInferior({ onAbrirMenu }) {
+export default function NavegacionMovilInferior() {
   const pathname = usePathname();
 
   return (
@@ -68,20 +67,6 @@ export default function NavegacionMovilInferior({ onAbrirMenu }) {
             </Link>
           );
         })}
-
-        {/* Menú: abre la hoja con todas las secciones restantes */}
-        <button
-          type="button"
-          onClick={onAbrirMenu}
-          className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 transition-transform active:scale-95"
-        >
-          <span className="flex h-8 w-14 items-center justify-center rounded-full">
-            <Menu className="h-5 w-5 text-[var(--texto-suave)]" strokeWidth={2} />
-          </span>
-          <span className="text-[10px] font-semibold leading-none text-[var(--texto-suave)]">
-            Menú
-          </span>
-        </button>
       </div>
     </nav>
   );

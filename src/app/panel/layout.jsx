@@ -318,7 +318,7 @@ function ContenidoPanel({ children }) {
       </main>
 
       {/* Navegación inferior fija + hoja de menú completa */}
-      <NavegacionMovilInferior onAbrirMenu={() => setMenuAbierto(true)} />
+      <NavegacionMovilInferior />
       <HojaMenuMovil
         abierto={menuAbierto}
         onCerrar={() => setMenuAbierto(false)}

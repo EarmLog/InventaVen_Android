@@ -1,8 +1,10 @@
+import ModalProducto from "@/components/modules/inventario/ModalProducto";
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
+  Pencil,
   Clock3,
   Copy,
   ExternalLink,
@@ -166,6 +168,8 @@ export default function TiendaOnline() {
   const [categoria, setCategoria] = useState("");
   const [estado, setEstado] = useState("todos");
   const [guardandoId, setGuardandoId] = useState("");
+  const [pestanaConfig, setPestanaConfig] = useState(false);
+  const [productoEditando, setProductoEditando] = useState(null);
   const categorias = useMemo(
     () =>
       Array.from(
@@ -505,11 +509,7 @@ export default function TiendaOnline() {
   }
 
   const usarVistaLocal = !catalogoPublico || enlaceInvalido;
-  const nombreNegocioVista =
-    catalogoPublico?.nombreNegocio ||
-    perfil?.nombreNegocio ||
-    ajustes[CLAVES_AJUSTES.NOMBRE_NEGOCIO] ||
-    "Mi negocio";
+  const nombreNegocioVista = perfil?.nombreNegocio || catalogoPublico?.nombreNegocio || ajustes[CLAVES_AJUSTES.NOMBRE_NEGOCIO] || "Mi negocio";
   const telefonoVista = usarVistaLocal
     ? String(ajustes[CLAVES_AJUSTES.TIENDA_TELEFONO] || "")
     : catalogoPublico?.telefono || String(ajustes[CLAVES_AJUSTES.TIENDA_TELEFONO] || "");
@@ -917,13 +917,26 @@ export default function TiendaOnline() {
                           </Etiqueta>
                         </td>
                         <td className="px-4 py-3">
-                          <div className="w-40">
-                            <Interruptor
-                              activo={visible}
-                              onCambio={(activo) => cambiarVisibleProducto(producto, activo)}
-                              disabled={guardandoId === producto.id}
-                              etiqueta="Visible"
-                            />
+                          <div className="flex items-center gap-2">
+                            <div className="w-32">
+                              <Interruptor
+                                activo={visible}
+                                onCambio={(activo) => cambiarVisibleProducto(producto, activo)}
+                                disabled={guardandoId === producto.id}
+                                etiqueta="Visible"
+                              />
+                            </div>
+                            <Boton
+                              variante="secundario"
+                              tamano="sm"
+                              onClick={() => {
+                                const original = productos.find(p => p.id === producto.id);
+                                if (original) setProductoEditando(original);
+                              }}
+                              title="Editar producto"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </Boton>
                           </div>
                         </td>
                       </tr>
@@ -969,13 +982,26 @@ export default function TiendaOnline() {
                         </p>
                       </div>
                     </div>
-                    <div className="mt-3 border-t border-[var(--borde)] pt-3">
-                      <Interruptor
-                        activo={visible}
-                        onCambio={(activo) => cambiarVisibleProducto(producto, activo)}
-                        disabled={guardandoId === producto.id}
-                        etiqueta="Mostrar en la tienda online"
-                      />
+                    <div className="mt-3 border-t border-[var(--borde)] pt-3 flex items-center justify-between gap-2">
+                      <div className="flex-1">
+                        <Interruptor
+                          activo={visible}
+                          onCambio={(activo) => cambiarVisibleProducto(producto, activo)}
+                          disabled={guardandoId === producto.id}
+                          etiqueta="Mostrar en tienda"
+                        />
+                      </div>
+                      <Boton
+                        variante="secundario"
+                        tamano="sm"
+                        onClick={() => {
+                          const original = productos.find(p => p.id === producto.id);
+                          if (original) setProductoEditando(original);
+                        }}
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        Editar
+                      </Boton>
                     </div>
                   </Tarjeta>
                 );
