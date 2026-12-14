@@ -1,5 +1,5 @@
-import ModalProducto from "@/components/modules/inventario/ModalProducto";
 "use client";
+import ModalProducto from "@/components/modules/inventario/ModalProducto";
 
 import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
