@@ -37,7 +37,7 @@ jobs:
 
       - name: Generar Keystore de firma local
         run: |
-          keytool -genkey -v -keystore android/app/inventaven.keystore -alias inventaven -keyalg RSA -keysize 2048 -validity 10000 -passin pass:inventaven123 -passout pass:inventaven123 -dname "CN=InventaVen, OU=Mobile, O=InventaVen, L=Caracas, C=VE"
+          keytool -genkey -v -keystore android/app/inventaven.keystore -alias inventaven -keyalg RSA -keysize 2048 -validity 10000 -storepass inventaven123 -keypass inventaven123 -dname "CN=InventaVen, OU=Mobile, O=InventaVen, L=Caracas, C=VE"
 
       - name: Configurar firma en build.gradle
         run: |
