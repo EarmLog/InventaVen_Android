@@ -13,7 +13,6 @@ import Interruptor from "@/components/ui/Interruptor";
 import Alerta from "@/components/ui/Alerta";
 import Etiqueta from "@/components/ui/Etiqueta";
 import ModalEscanerCamara from "@/components/ui/ModalEscanerCamara";
-import ModalEmparejamientoQR from "@/components/ui/ModalEmparejamientoQR";
 import { guardarProducto } from "@/lib/db/repositorios";
 import {
   leerRespuestaAutenticada,
@@ -126,7 +125,6 @@ export default function ModalProducto({ abierto, producto, tasa, onCerrar, onGua
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState("");
   const [escanerAbierto, setEscanerAbierto] = useState(false);
-  const [qrAbierto, setQrAbierto] = useState(false);
   const [foto, setFoto] = useState(null);
   const [fotoInfo, setFotoInfo] = useState(null);
   const [fotoPendiente, setFotoPendiente] = useState(false);
@@ -823,7 +821,7 @@ export default function ModalProducto({ abierto, producto, tasa, onCerrar, onGua
       </Modal>
 
       <ModalEscanerCamara abierto={escanerAbierto} onCerrar={() => setEscanerAbierto(false)} onScan={(codigo) => { aplicarCodigoEscaneado(codigo); setEscanerAbierto(false); }} />
-      <ModalEmparejamientoQR abierto={qrAbierto} onCerrar={() => setQrAbierto(false)} onScan={aplicarCodigoEscaneado} cerrarAlEscanear={false} modo="inventario" />
+
     </>
   );
 }

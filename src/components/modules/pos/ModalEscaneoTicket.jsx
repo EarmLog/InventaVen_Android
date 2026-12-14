@@ -7,7 +7,6 @@ import Modal from "@/components/ui/Modal";
 import Alerta from "@/components/ui/Alerta";
 import Boton from "@/components/ui/Boton";
 import Entrada from "@/components/ui/Entrada";
-import ModalEmparejamientoQR from "@/components/ui/ModalEmparejamientoQR";
 import { analizarTextoTicket } from "@/lib/utilidades/ticket";
 import { leerTicketConOcr, ocrSoportado } from "@/lib/ocr/ocrTicket";
 
