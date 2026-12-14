@@ -207,7 +207,6 @@ export default function ModalRenovar({ abierto, producto, tasa, onCerrar, onGuar
             step="1"
             value={cantidad}
             onChange={(evento) => setCantidad(evento.target.value)}
-            autoFocus
           />
         </Campo>
 

@@ -97,7 +97,6 @@ export default function ModalBuscadorPrecios({
               onChange={(evento) => setBusqueda(evento.target.value)}
               placeholder="Buscar por nombre, SKU o código..."
               className="py-3 pl-9 text-base"
-              autoFocus
             />
           </div>
           <Selector

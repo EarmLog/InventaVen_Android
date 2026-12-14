@@ -166,7 +166,6 @@ export default function ModalTraslado({
             step="1"
             value={cantidad}
             onChange={(evento) => setCantidad(evento.target.value)}
-            autoFocus
           />
         </Campo>
 

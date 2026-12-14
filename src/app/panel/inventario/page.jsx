@@ -534,7 +534,6 @@ function ContenidoInventario() {
               onChange={(evento) => setBusqueda(evento.target.value)}
               onKeyDown={alPresionarTecla}
               placeholder="Buscar o escanear código, SKU, categoría o variante..."
-              autoFocus
             />
           </div>
           <Selector value={categoria} onChange={(evento) => setCategoria(evento.target.value)}>

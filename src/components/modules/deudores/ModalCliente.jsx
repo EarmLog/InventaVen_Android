@@ -90,7 +90,6 @@ export default function ModalCliente({ abierto, cliente = null, onCerrar, onGuar
               onChange={(evento) => actualizar("nombre", evento.target.value)}
               placeholder="Nombre del cliente"
               maxLength={160}
-              autoFocus
             />
           </Campo>
           <Campo etiqueta="Teléfono">

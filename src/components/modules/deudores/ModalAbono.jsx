@@ -148,7 +148,6 @@ export default function ModalAbono({ abierto, deuda, tasa, onCerrar, onGuardado 
                 value={monto}
                 onChange={(evento) => setMonto(evento.target.value)}
                 placeholder="0.00"
-                autoFocus
               />
             </Campo>
             <Campo etiqueta="Moneda" requerido>

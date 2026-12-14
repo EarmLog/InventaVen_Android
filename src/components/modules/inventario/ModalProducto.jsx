@@ -471,7 +471,7 @@ export default function ModalProducto({ abierto, producto, tasa, onCerrar, onGua
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <Campo etiqueta="Nombre del producto" requerido className="sm:col-span-2">
-                <Entrada value={formulario.nombre} onChange={(e) => cambiar("nombre", e.target.value)} placeholder="Ej. Pan, Harina de maíz..." maxLength={160} autoFocus required />
+                <Entrada value={formulario.nombre} onChange={(e) => cambiar("nombre", e.target.value)} placeholder="Ej. Pan, Harina de maíz..." maxLength={160} required />
               </Campo>
               <Campo etiqueta="Categoría">
                 <Selector value={formulario.categoria} onChange={(e) => cambiar("categoria", e.target.value)}>
