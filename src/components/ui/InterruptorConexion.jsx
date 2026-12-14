@@ -7,7 +7,7 @@ import { db } from "@/lib/db/baseDatos";
 import { CLAVES_AJUSTES } from "@/lib/utilidades/constantes";
 import { sincronizarConSupabase } from "@/lib/db/sincronizacion";
 
-export default function InterruptorConexion() {
+export default function InterruptorConexion({ compacto = false }) {
   const modoActivo = useLiveQuery(
     async () => {
       if (!db) return true;
@@ -44,6 +44,30 @@ export default function InterruptorConexion() {
     } catch {
       toast.error("No se pudo cambiar el modo de conexión.");
     }
+  }
+
+  // Versión compacta: solo icono, para la barra superior del móvil
+  if (compacto) {
+    return (
+      <button
+        type="button"
+        onClick={alternar}
+        className={[
+          "flex h-9 w-9 items-center justify-center rounded-full border transition",
+          modoActivo
+            ? "border-white/40 bg-white/20 text-white"
+            : "border-white/40 bg-white/10 text-white/80",
+        ].join(" ")}
+        aria-label={modoActivo ? "Desactivar modo conexión" : "Activar modo conexión"}
+        title={
+          modoActivo
+            ? "Conexión ON: sincronizando con Supabase"
+            : "Conexión OFF: trabajando en local"
+        }
+      >
+        {modoActivo ? <Wifi className="h-4 w-4" /> : <WifiOff className="h-4 w-4" />}
+      </button>
+    );
   }
 
   return (

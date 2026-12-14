@@ -4,17 +4,17 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
-  AlertTriangle,
   ArrowRight,
   BarChart3,
-  BookOpen,
   Boxes,
   CalendarClock,
   CircleDollarSign,
-  PackagePlus,
+  ClipboardList,
   ReceiptText,
   ScanBarcode,
+  Settings,
   ShoppingCart,
+  Store,
   TrendingUp,
   Users,
 } from "lucide-react";
@@ -22,7 +22,7 @@ import { db } from "@/lib/db/baseDatos";
 import { useSesion } from "@/context/SesionContext";
 import { useTasa } from "@/context/TasaContext";
 import Tarjeta from "@/components/ui/Tarjeta";
-import TarjetaMetrica from "@/components/ui/TarjetaMetrica";
+import TarjetaTile from "@/components/ui/TarjetaTile";
 import Etiqueta from "@/components/ui/Etiqueta";
 import EstadoVacio from "@/components/ui/EstadoVacio";
 import FiltroFechas from "@/components/ui/FiltroFechas";
@@ -45,10 +45,6 @@ import {
 } from "@/lib/utilidades/formato";
 import { TIPOS_PAGO } from "@/lib/utilidades/constantes";
 import { esVentaEnAnalisis } from "@/lib/utilidades/ventas";
-
-function TarjetaIndicador({ Icono, tono = "verde", ...props }) {
-  return <TarjetaMetrica Icono={Icono} tono={tono} {...props} />;
-}
 
 export default function PaginaPanel() {
   const { perfil } = useSesion();
@@ -131,96 +127,132 @@ export default function PaginaPanel() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--primario)]">
-            Resumen de hoy
-          </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            Hola, {nombre}
-          </h1>
-          <p className="mt-1 text-sm text-[var(--texto-suave)]">
-            Esto es lo que está pasando en tu negocio.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="/panel/pos"
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--primario)] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[var(--primario-fuerte)]"
-          >
-            <ShoppingCart className="h-4 w-4" />
-            Nueva venta
-          </Link>
-          <Link
-            href="/panel/inventario"
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--borde)] bg-[var(--superficie)] px-4 py-2.5 text-xs font-semibold transition hover:bg-[var(--superficie-2)]"
-          >
-            <PackagePlus className="h-4 w-4" />
-            Registrar producto
-          </Link>
-        </div>
+      {/* Saludo */}
+      <div>
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--primario)]">
+          Resumen de hoy
+        </p>
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight">
+          Hola, {nombre}
+        </h1>
+        <p className="mt-0.5 text-sm text-[var(--texto-suave)]">
+          Esto es lo que está pasando en tu negocio.
+        </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-        <TarjetaIndicador
-          Icono={CircleDollarSign}
-          etiqueta="Ventas de hoy"
-          valor={formatearVes(totalHoyVes)}
-          detalle={`${ventasHoy.length} venta${ventasHoy.length === 1 ? "" : "s"} · ${formatearUsd(totalHoyUsd)}`}
-          onClick={() => setIndicador("ventas")}
+      {/* Accesos rápidos: grid de tiles de colores */}
+      <div className="grid grid-cols-2 gap-3">
+        <TarjetaTile
+          titulo="Venta"
+          subtitulo="Abrir caja"
+          Icono={ShoppingCart}
+          color="var(--tile-venta)"
+          href="/panel/pos"
+          indicador={ventasHoy.length || null}
         />
-        <TarjetaIndicador
-          Icono={TrendingUp}
-          etiqueta="Ganancia de hoy"
-          valor={formatearVes(gananciaHoyVes)}
-          detalle={
-            totalHoyVes > 0
-              ? `${redondear((gananciaHoyVes / totalHoyVes) * 100)}% de margen`
-              : "Aún sin ventas hoy"
+        <TarjetaTile
+          titulo="Inventario"
+          subtitulo={
+            stockBajo.length ? `${stockBajo.length} con stock bajo` : "Todo al día"
           }
-          tono="azul"
-          onClick={() => setIndicador("ganancia")}
-        />
-        <TarjetaIndicador
           Icono={Boxes}
-          etiqueta="Productos activos"
-          valor={formatearNumero(productosActivos.length)}
-          detalle={`${productos.reduce((total, producto) => total + (producto.variantes?.length || 0), 0)} variantes registradas`}
-          tono="violeta"
-          onClick={() => setIndicador("productos")}
+          color="var(--tile-inventario)"
+          href="/panel/inventario"
         />
-        <TarjetaIndicador
-          Icono={AlertTriangle}
-          etiqueta="Stock bajo"
-          valor={formatearNumero(stockBajo.length)}
-          detalle={
-            stockBajo.length
-              ? "Revisa tu inventario para renovar"
-              : "Todo tu inventario está saludable"
+        <TarjetaTile
+          titulo="Reportes"
+          subtitulo="Ventas y ganancias"
+          Icono={BarChart3}
+          color="var(--tile-reportes)"
+          href="/panel/analisis"
+        />
+        <TarjetaTile
+          titulo="Deudas"
+          subtitulo={
+            deudoresConSaldo.length
+              ? `${deudoresConSaldo.length} con saldo`
+              : "Sin pendientes"
           }
-          tono={stockBajo.length ? "ambar" : "verde"}
-          onClick={() => setIndicador("stock")}
-        />
-        <TarjetaIndicador
           Icono={Users}
-          etiqueta="Deudas/Pendientes"
-          valor={
-            deudoresConSaldo.length
-              ? formatearVes(saldoDeudoresVes)
-              : "Sin deudas pendientes"
-          }
-          detalle={
-            deudoresConSaldo.length
-              ? `${deudoresConSaldo.length} deudor${deudoresConSaldo.length === 1 ? "" : "es"} · ${formatearUsd(saldoDeudoresUsd)}`
-              : "Toca para ver el resumen de deudas"
-          }
-          tono="ambar"
-          onClick={() => setIndicador("deudas")}
+          color="var(--tile-deudas)"
+          href="/panel/deudas-pendientes"
         />
+        <TarjetaTile
+          titulo="Tienda"
+          subtitulo="Venta en línea"
+          Icono={Store}
+          color="var(--tile-tienda)"
+          href="/panel/tienda"
+        />
+        <TarjetaTile
+          titulo="Caja"
+          subtitulo="Facturación y cierre"
+          Icono={ReceiptText}
+          color="var(--tile-fiscal)"
+          href="/panel/fiscal"
+        />
+        <TarjetaTile
+          titulo="Pendientes"
+          subtitulo="Encargos"
+          Icono={ClipboardList}
+          color="var(--tile-pendientes)"
+          href="/panel/pendientes"
+        />
+        <TarjetaTile
+          titulo="Ajustes"
+          subtitulo="Configuración"
+          Icono={Settings}
+          color="var(--tile-config)"
+          href="/panel/configuracion"
+        />
+      </div>
+
+      {/* Métricas rápidas del día */}
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => setIndicador("ventas")}
+          className="tarjeta flex flex-col items-start p-3 text-left transition active:scale-[0.98]"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primario-suave)] text-[var(--primario)]">
+            <CircleDollarSign className="h-5 w-5" />
+          </span>
+          <span className="mt-2 text-[11px] font-semibold text-[var(--texto-suave)]">
+            Ventas de hoy
+          </span>
+          <span className="mt-0.5 block truncate text-base font-extrabold tracking-tight">
+            {formatearVes(totalHoyVes)}
+          </span>
+          <span className="mt-0.5 text-[10px] text-[var(--texto-tenue)]">
+            {ventasHoy.length} venta{ventasHoy.length === 1 ? "" : "s"} ·{" "}
+            {formatearUsd(totalHoyUsd)}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIndicador("ganancia")}
+          className="tarjeta flex flex-col items-start p-3 text-left transition active:scale-[0.98]"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--info-suave)] text-[var(--info)]">
+            <TrendingUp className="h-5 w-5" />
+          </span>
+          <span className="mt-2 text-[11px] font-semibold text-[var(--texto-suave)]">
+            Ganancia de hoy
+          </span>
+          <span className="mt-0.5 block truncate text-base font-extrabold tracking-tight">
+            {formatearVes(gananciaHoyVes)}
+          </span>
+          <span className="mt-0.5 text-[10px] text-[var(--texto-tenue)]">
+            {totalHoyVes > 0
+              ? `${redondear((gananciaHoyVes / totalHoyVes) * 100)}% de margen`
+              : "Aún sin ventas hoy"}
+          </span>
+        </button>
       </div>
 
       <div className="space-y-2">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-bold">Rendimiento del período</h2>
           <p className="text-[11px] text-[var(--texto-suave)]">
             Del {desdeVisible} al {hastaVisible}
@@ -236,8 +268,8 @@ export default function PaginaPanel() {
         />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[1.45fr_1fr]">
-        <Tarjeta className="min-w-0 p-4 sm:p-5">
+      <div className="grid gap-4">
+        <Tarjeta className="min-w-0 p-4">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold">Ventas del período</h2>
@@ -253,7 +285,7 @@ export default function PaginaPanel() {
           <GraficoVentasDias datos={datosPeriodo} altura={260} />
         </Tarjeta>
 
-        <Tarjeta className="min-w-0 p-4 sm:p-5">
+        <Tarjeta className="min-w-0 p-4">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold">Licencia</h2>
@@ -291,8 +323,8 @@ export default function PaginaPanel() {
         </Tarjeta>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[1fr_1fr]">
-        <Tarjeta className="min-w-0 p-4 sm:p-5">
+      <div className="grid gap-4">
+        <Tarjeta className="min-w-0 p-4">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold">Productos más vendidos</h2>
@@ -341,7 +373,7 @@ export default function PaginaPanel() {
           )}
         </Tarjeta>
 
-        <Tarjeta className="min-w-0 p-4 sm:p-5">
+        <Tarjeta className="min-w-0 p-4">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold">Últimas ventas</h2>

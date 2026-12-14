@@ -23,7 +23,37 @@
   --advertencia-suave: #fffbeb;
   --info: #2563eb;
   --info-suave: #eff6ff;
+  --exito: #059669;
+  --exito-suave: #ecfdf5;
   --sombra: 0 10px 30px -18px rgba(15, 23, 42, 0.35);
+
+  /* Paleta de tiles del inicio móvil (grid de accesos rápidos) */
+  --tile-venta: #10b981;
+  --tile-inventario: #dc2626;
+  --tile-reportes: #2563eb;
+  --tile-clientes: #7c3aed;
+  --tile-config: #6366f1;
+  --tile-pendientes: #f59e0b;
+  --tile-tienda: #0ea5e9;
+  --tile-deudas: #ef4444;
+  --tile-fiscal: #0891b2;
+  --tile-auditoria: #475569;
+
+  /* Estados de stock para listas de productos */
+  --stock-ok: #10b981;
+  --stock-bajo: #f59e0b;
+  --stock-critico: #dc2626;
+  --stock-sin: #64748b;
+
+  /* Radios y elevaciones móviles */
+  --radio-tile: 1.25rem;
+  --radio-boton: 0.875rem;
+  --sombra-tile: 0 10px 22px -12px rgba(15, 23, 42, 0.45);
+  --sombra-alta: 0 18px 40px -16px rgba(15, 23, 42, 0.35);
+
+  /* Fondo de la barra superior de aplicación (contraste con texto blanco) */
+  --barra-app: #047857;
+  --barra-app-texto: #ffffff;
 }
 
 .dark {
@@ -47,7 +77,34 @@
   --advertencia-suave: #2b2110;
   --info: #60a5fa;
   --info-suave: #101d33;
+  --exito: #34d399;
+  --exito-suave: #0d2a23;
   --sombra: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+
+  /* Paleta de tiles en modo oscuro (tonos algo más luminosos) */
+  --tile-venta: #10b981;
+  --tile-inventario: #ef4444;
+  --tile-reportes: #3b82f6;
+  --tile-clientes: #8b5cf6;
+  --tile-config: #818cf8;
+  --tile-pendientes: #fbbf24;
+  --tile-tienda: #38bdf8;
+  --tile-deudas: #f87171;
+  --tile-fiscal: #22d3ee;
+  --tile-auditoria: #64748b;
+
+  --stock-ok: #34d399;
+  --stock-bajo: #fbbf24;
+  --stock-critico: #f87171;
+  --stock-sin: #94a3b8;
+
+  --radio-tile: 1.25rem;
+  --radio-boton: 0.875rem;
+  --sombra-tile: 0 12px 26px -12px rgba(0, 0, 0, 0.7);
+  --sombra-alta: 0 22px 46px -18px rgba(0, 0, 0, 0.8);
+
+  --barra-app: #065f46;
+  --barra-app-texto: #ffffff;
 }
 
 @theme inline {
@@ -226,6 +283,116 @@ body {
   border: 1px solid var(--borde);
   border-radius: 1rem;
   box-shadow: var(--sombra);
+}
+
+/* ---- Utilidades exclusivas de la app móvil ---- */
+
+/* Reserva de espacio para la barra de navegación inferior + safe-area */
+.espacio-inferior {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Barra inferior: respeta el margen de seguridad del sistema */
+.barra-segura {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Contenedor de hoja deslizante (bottom sheet) */
+.hoja {
+  animation: hojaDeslizar 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hojaDeslizar {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Botón de acción principal, tamaño táctil cómodo (mín. 48px) */
+.btn-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: var(--radio-boton);
+  background: var(--primario);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--primario) 80%, transparent);
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.btn-primario:active {
+  transform: scale(0.98);
+  filter: brightness(0.95);
+}
+
+.btn-primario:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Tile de acceso rápido del inicio */
+.tile-inicio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 7rem;
+  padding: 0.9rem;
+  border-radius: var(--radio-tile);
+  color: #ffffff;
+  box-shadow: var(--sombra-tile);
+  overflow: hidden;
+  transition: transform 140ms ease;
+}
+
+.tile-inicio:active {
+  transform: scale(0.96);
+}
+
+/* Destello decorativo del tile */
+.tile-inicio::after {
+  content: "";
+  position: absolute;
+  top: -2.5rem;
+  right: -2.5rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Badge de cantidad de stock */
+.badge-stock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Fila de lista táctil */
+.fila-tactil {
+  transition: background-color 140ms ease;
+}
+
+.fila-tactil:active {
+  background-color: var(--superficie-2);
 }
 
 .superficie-2 {

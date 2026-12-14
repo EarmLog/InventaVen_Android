@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LayoutDashboard, Boxes, ScanBarcode, Users, Menu } from "lucide-react";
 import { motion } from "framer-motion";
 
+// Accesos fijos de la barra inferior
 const ENLACES_MOVILES = [
   { href: "/panel", etiqueta: "Panel", Icono: LayoutDashboard },
   { href: "/panel/inventario", etiqueta: "Inventario", Icono: Boxes },
@@ -12,61 +13,74 @@ const ENLACES_MOVILES = [
   { href: "/panel/deudas-pendientes", etiqueta: "Deudas", Icono: Users },
 ];
 
+/**
+ * Barra de navegación inferior exclusiva para móvil.
+ * Iconos minimalistas con etiqueta y píldora activa animada.
+ */
 export default function NavegacionMovilInferior({ onAbrirMenu }) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Navegación móvil inferior" className="fixed bottom-0 left-0 right-0 z-40 block max-w-md mx-auto">
-      <div className="mx-2 mb-2 rounded-3xl border border-[var(--borde)] bg-[var(--superficie)]/90 px-3 py-2 shadow-2xl backdrop-blur-xl">
-        <div className="flex items-center justify-around">
-          {ENLACES_MOVILES.map(({ href, etiqueta, Icono }) => {
-            const activo = pathname === href;
-            return (
-              <Link
-                key={href}
-                href={href}
-                className="relative flex flex-col items-center justify-center p-2 text-xs font-medium transition-colors"
+    <nav
+      aria-label="Navegación móvil inferior"
+      className="barra-segura fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--borde)] bg-[var(--superficie)]/95 backdrop-blur-xl"
+    >
+      <div className="mx-auto flex max-w-lg items-stretch justify-around px-1 pt-1.5 pb-1">
+        {ENLACES_MOVILES.map(({ href, etiqueta, Icono }) => {
+          const activo = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={activo ? "page" : undefined}
+              className="relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 transition-transform active:scale-95"
+            >
+              <span
+                className={[
+                  "relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200",
+                  activo ? "bg-[var(--primario)]/15" : "",
+                ].join(" ")}
               >
-                {activo && (
-                  <motion.div
-                    layoutId="tuboActivoMovil"
-                    className="absolute inset-0 rounded-2xl bg-[var(--primario)]/15 border border-[var(--primario)]/30"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                {activo ? (
+                  <motion.span
+                    layoutId="pastillaActivaMovil"
+                    className="absolute h-8 w-14 rounded-full bg-[var(--primario)]"
+                    transition={{ type: "spring", stiffness: 480, damping: 34 }}
                   />
-                )}
-                <div
+                ) : null}
+                <Icono
                   className={[
-                    "relative flex h-10 w-10 items-center justify-center rounded-2xl transition-all duration-200",
-                    activo
-                      ? "bg-[var(--primario)] text-white shadow-lg shadow-[var(--primario)]/30 scale-105"
-                      : "text-[var(--texto-suave)] hover:bg-[var(--borde)]/40 hover:text-[var(--texto)]",
+                    "relative h-5 w-5 transition-colors duration-200",
+                    activo ? "text-white" : "text-[var(--texto-suave)]",
                   ].join(" ")}
-                >
-                  <Icono className="h-5 w-5" />
-                </div>
-                <span
-                  className={[
-                    "mt-1 text-[11px] font-semibold transition-colors",
-                    activo ? "text-[var(--primario)] font-bold" : "text-[var(--texto-suave)]",
-                  ].join(" ")}
-                >
-                  {etiqueta}
-                </span>
-              </Link>
-            );
-          })}
+                  strokeWidth={activo ? 2.4 : 2}
+                />
+              </span>
+              <span
+                className={[
+                  "text-[10px] font-semibold leading-none transition-colors",
+                  activo ? "text-[var(--primario)]" : "text-[var(--texto-suave)]",
+                ].join(" ")}
+              >
+                {etiqueta}
+              </span>
+            </Link>
+          );
+        })}
 
-          <button
-            onClick={onAbrirMenu}
-            type="button"
-            className="relative flex flex-col items-center justify-center p-2 text-xs font-medium text-[var(--texto-suave)] hover:text-[var(--texto)] transition-colors"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--borde)]/40 text-[var(--texto)] hover:bg-[var(--borde)] transition-all">
-              <Menu className="h-5 w-5" />
-            </div>
-            <span className="mt-1 text-[11px] font-semibold text-[var(--texto-suave)]">Menú</span>
-          </button>
-        </div>
+        {/* Menú: abre la hoja con todas las secciones restantes */}
+        <button
+          type="button"
+          onClick={onAbrirMenu}
+          className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 transition-transform active:scale-95"
+        >
+          <span className="flex h-8 w-14 items-center justify-center rounded-full">
+            <Menu className="h-5 w-5 text-[var(--texto-suave)]" strokeWidth={2} />
+          </span>
+          <span className="text-[10px] font-semibold leading-none text-[var(--texto-suave)]">
+            Menú
+          </span>
+        </button>
       </div>
     </nav>
   );

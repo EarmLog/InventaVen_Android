@@ -8,9 +8,9 @@ import { ProveedorTasa, useTasa } from "@/context/TasaContext";
 import { useConfiguracion } from "@/context/ConfiguracionContext";
 import { useSesion } from "@/context/SesionContext";
 import { solicitarConfiguracion } from "@/lib/api/auth";
-// import BarraLateral
 import NavegacionMovilInferior from "@/components/layout/NavegacionMovilInferior";
-import BarraSuperior from "@/components/layout/BarraSuperior";
+import AppBarMovil from "@/components/layout/AppBarMovil";
+import HojaMenuMovil from "@/components/layout/HojaMenuMovil";
 import IndicadorConexion from "@/components/ui/IndicadorConexion";
 import ProveedorDiagnostico from "@/components/proveedores/ProveedorDiagnostico";
 import { asegurarDatosIniciales, configurarBaseDatosUsuario } from "@/lib/db/baseDatos";
@@ -21,7 +21,6 @@ import { sincronizarConSupabase } from "@/lib/db/sincronizacion";
 import {
   actualizarPreciosPorTasa,
   actualizarSaldosDeudoresPorTasa,
-  guardarAjuste,
   guardarAjustes,
   obtenerAjustes,
 } from "@/lib/db/repositorios";
@@ -49,7 +48,6 @@ function ContenidoPanel({ children }) {
   const { tasa } = useTasa();
   const { listo, recargar } = useConfiguracion();
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const [barraCompacta, setBarraCompacta] = useState(false);
   const [autoPrecios, setAutoPrecios] = useState(false);
   const [ultimaTasaAplicada, setUltimaTasaAplicada] = useState(null);
   const [baseLista, setBaseLista] = useState(false);
@@ -60,33 +58,6 @@ function ContenidoPanel({ children }) {
   useEffect(() => {
     if (sesion === null) router.replace("/login");
   }, [sesion, router]);
-
-  useEffect(() => {
-    if (!baseLista) return undefined;
-    let vivo = true;
-    void (async () => {
-      try {
-        const ajustes = await obtenerAjustes();
-        if (vivo) {
-          setBarraCompacta(ajustes?.[CLAVES_AJUSTES.BARRA_COMPACTA] === true);
-        }
-      } catch {
-        // Sin base local se mantiene la barra completa.
-      }
-    })();
-    return () => {
-      vivo = false;
-    };
-  }, [baseLista]);
-
-  async function alternarBarraCompacta(compacta) {
-    setBarraCompacta(compacta);
-    try {
-      await guardarAjuste(CLAVES_AJUSTES.BARRA_COMPACTA, compacta);
-    } catch {
-      // Si no se puede persistir, el cambio visual se mantiene en esta sesión.
-    }
-  }
 
   useEffect(() => {
     if (!sesion || !listo) return undefined;
@@ -332,20 +303,28 @@ function ContenidoPanel({ children }) {
     };
 
   return (
-    <div className="min-h-screen pb-24 bg-[var(--fondo)] max-w-md mx-auto shadow-2xl relative border-x border-[var(--borde)]">
+    <div className="relative min-h-screen bg-[var(--fondo)]">
       <ProveedorDiagnostico />
-{/* BarraLateral eliminada para modo exclusivo movil */}
-      <div className="flex min-h-screen flex-col pb-20 md:pb-0">
-        <BarraSuperior onAbrirMenu={() => setMenuAbierto(true)} perfil={perfilSeguro} />
-        <main className="flex-1 px-3 py-4 sm:px-5 lg:px-7 lg:py-6">
-          <div className="mx-auto w-full max-w-[1600px]">{children}</div>
-        </main>
-        <footer className="px-4 pb-5 pt-2 text-center text-[10px] text-[var(--texto-tenue)]">
-          InventaVen · Inventario, POS y análisis · Datos guardados localmente en este
-          dispositivo
-        </footer>
-      </div>
+
+      {/* Barra superior móvil: título, tasa, conexión, tema y perfil */}
+      <AppBarMovil
+        perfil={perfilSeguro}
+        onAbrirPerfil={() => setMenuAbierto(true)}
+      />
+
+      {/* Contenido: ancho de teléfono, con espacio reservado para la barra inferior */}
+      <main className="mx-auto w-full max-w-lg espacio-inferior px-3 py-4">
+        {children}
+      </main>
+
+      {/* Navegación inferior fija + hoja de menú completa */}
       <NavegacionMovilInferior onAbrirMenu={() => setMenuAbierto(true)} />
+      <HojaMenuMovil
+        abierto={menuAbierto}
+        onCerrar={() => setMenuAbierto(false)}
+        perfil={perfilSeguro}
+      />
+
       <IndicadorConexion />
     </div>
   );

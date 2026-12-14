@@ -404,15 +404,18 @@ export default function PaginaPOS() {
   );
 
   return (
-    <div className="space-y-4 pb-20 lg:pb-0">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="space-y-4 pb-10">
+      <div className="space-y-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Punto de venta</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">Punto de venta</h1>
           <p className="mt-1 text-sm text-[var(--texto-suave)]">
             Selecciona productos, cobra y genera la factura al instante.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-1"
+          style={{ scrollbarWidth: "none" }}
+        >
           <Etiqueta variante={Number(tasa) > 0 ? "exito" : "advertencia"}>
             {Number(tasa) > 0 ? `Tasa: ${formatearVes(tasa)}` : "Tasa no disponible"}
           </Etiqueta>
@@ -450,19 +453,19 @@ export default function PaginaPOS() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_390px]">
+      <div className="space-y-4">
         <div className="min-w-0 space-y-3">
           <Tarjeta className="p-3">
-            <div className="grid gap-2 sm:grid-cols-[1.5fr_1fr_auto]">
+            <div className="space-y-2">
               <div>
                 <Entrada
                   value={busqueda}
                   onChange={(evento) => setBusqueda(evento.target.value)}
                   onKeyDown={alPresionarTecla}
                   placeholder="Buscar o escanear código, SKU o variante..."
-                  autoFocus
                 />
               </div>
+              <div className="grid grid-cols-2 gap-2">
               <Selector
                 value={categoria}
                 onChange={(evento) => setCategoria(evento.target.value)}
@@ -480,30 +483,36 @@ export default function PaginaPOS() {
                 porcentajeIva={PORCENTAJE_IVA}
                 onConfirmSale={alConfirmarVentaPorVoz}
               />
-              <Boton
-                variante="secundario"
-                onClick={() => setEscanerAbierto(true)}
-                title="Escanear con cámara"
+              </div>
+              <div
+                className="flex gap-2 overflow-x-auto pb-1"
+                style={{ scrollbarWidth: "none" }}
               >
-                <Camera className="h-4 w-4" />
-                <span className="hidden sm:inline">Escanear</span>
-              </Boton>
-              <Boton
-                variante="secundario"
-                onClick={() => setTicketAbierto(true)}
-                title="Escanear ticket físico"
-              >
-                <FileSearch className="h-4 w-4 text-[var(--primario)]" />
-                <span className="hidden sm:inline">Ticket</span>
-              </Boton>
-              <Boton
-                variante="secundario"
-                onClick={() => setQrAbierto(true)}
-                title="Conectar escáner móvil (QR)"
-              >
-                <QrCode className="h-4 w-4 text-[var(--primario)]" />
-                <span className="hidden sm:inline">Móvil QR</span>
-              </Boton>
+                <Boton
+                  variante="secundario"
+                  onClick={() => setEscanerAbierto(true)}
+                  title="Escanear con cámara"
+                >
+                  <Camera className="h-4 w-4" />
+                  Escanear
+                </Boton>
+                <Boton
+                  variante="secundario"
+                  onClick={() => setTicketAbierto(true)}
+                  title="Escanear ticket físico"
+                >
+                  <FileSearch className="h-4 w-4 text-[var(--primario)]" />
+                  Ticket
+                </Boton>
+                <Boton
+                  variante="secundario"
+                  onClick={() => setQrAbierto(true)}
+                  title="Conectar escáner móvil (QR)"
+                >
+                  <QrCode className="h-4 w-4 text-[var(--primario)]" />
+                  Móvil QR
+                </Boton>
+              </div>
             </div>
           </Tarjeta>
 
@@ -547,7 +556,7 @@ export default function PaginaPOS() {
               />
             </Tarjeta>
           ) : (
-            <div className="pos-grid-productos grid grid-cols-2 gap-2.5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+            <div className="pos-grid-productos grid grid-cols-2 gap-2.5">
               {filtrados.map((producto) => {
                 const stock = Number(producto.stock) || 0;
                 const agotado = stock <= 0;
@@ -625,15 +634,13 @@ export default function PaginaPOS() {
           )}
         </div>
 
-        <aside className="hidden lg:block">
-          <Tarjeta className="sticky top-4 flex h-[calc(100vh-6.5rem)] flex-col overflow-hidden p-0">
-            {contenidoCarrito}
-          </Tarjeta>
-        </aside>
       </div>
 
       {lineas.length > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--borde)] bg-[var(--superficie)]/95 px-3 py-2.5 backdrop-blur-md lg:hidden">
+        <div
+          className="fixed inset-x-0 z-30 border-t border-[var(--borde)] bg-[var(--superficie)]/95 px-3 py-2.5 backdrop-blur-md"
+          style={{ bottom: "calc(4.25rem + env(safe-area-inset-bottom, 0px))" }}
+        >
           <button
             type="button"
             onClick={() => setCarritoMovil(true)}
@@ -654,9 +661,9 @@ export default function PaginaPOS() {
         titulo="Tu carrito"
         descripcion={`${formatearNumero(unidades)} artículo${unidades === 1 ? "" : "s"} · ${formatearVes(totales.totalVes)}`}
         ancho="md"
-        claseContenido="flex max-h-[88vh] flex-col overflow-hidden"
+        ocultarCabeceraModal
       >
-        <div className="-mx-5 -my-5 flex min-h-0 flex-1 flex-col">{contenidoCarrito}</div>
+        <div className="-mx-5 -mb-5">{contenidoCarrito}</div>
       </Modal>
 
       <Modal
