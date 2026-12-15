@@ -1,4 +1,4 @@
-name: Build APK
+name: Build PWA Web Assets
 
 on:
   push:
@@ -6,17 +6,11 @@ on:
       - 'v*'
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -26,25 +20,5 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Construir la app web (Next.js)
+      - name: Construir la PWA en Next.js
         run: npm run build
-
-      - name: Crear index.html de entrada en .next
-        run: echo '<!DOCTYPE html><html><head><title>InventaVen</title></head><body><div id="root"></div></body></html>' > .next/index.html
-
-      - name: Sincronizar Capacitor con el proyecto Android
-        run: npx cap sync android
-
-      - name: Compilar APK (Debug firmado por defecto)
-        working-directory: android
-        run: ./gradlew assembleDebug
-
-      - name: Renombrar APK
-        run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/inventaven-v0.3.6.apk
-
-      - name: Subir artefacto APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: inventaven-apk
-          path: android/app/build/outputs/apk/debug/inventaven-v0.3.6.apk
