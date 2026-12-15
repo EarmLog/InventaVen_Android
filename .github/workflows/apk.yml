@@ -35,48 +35,16 @@ jobs:
       - name: Sincronizar Capacitor con el proyecto Android
         run: npx cap sync android
 
-      - name: Generar Keystore de firma local
-        run: |
-          keytool -genkey -v -keystore android/app/inventaven.keystore -alias inventaven -keyalg RSA -keysize 2048 -validity 10000 -storepass inventaven123 -keypass inventaven123 -dname "CN=InventaVen, OU=Mobile, O=InventaVen, L=Caracas, C=VE"
-
-      - name: Configurar firma en build.gradle
-        run: |
-          BUILD_GRADLE="android/app/build.gradle"
-          python3 -c "
-          with open('$BUILD_GRADLE', 'r') as f:
-              content = f.read()
-
-          signing_config = '''
-          signingConfigs {
-              release {
-                  storeFile file('inventaven.keystore')
-                  storePassword 'inventaven123'
-                  keyAlias 'inventaven'
-                  keyPassword 'inventaven123'
-              }
-          }
-          '''
-
-          if 'signingConfigs {' not in content:
-              content = content.replace('buildTypes {', signing_config + '\n    buildTypes {')
-              content = content.replace('release {', 'release {\n            signingConfig signingConfigs.release')
-              with open('$BUILD_GRADLE', 'w') as f:
-                  f.write(content)
-              print('Firma integrada en build.gradle')
-          else:
-              print('Ya tiene signingConfigs')
-          "
-
-      - name: Compilar APK firmado
+      - name: Compilar APK (Debug firmado por defecto)
         working-directory: android
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleDebug
 
-      - name: Renombrar APK firmado
+      - name: Renombrar APK
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/inventaven-v0.3.3.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/inventaven-v0.3.6.apk
 
-      - name: Subir artefacto firmado
+      - name: Subir artefacto APK
         uses: actions/upload-artifact@v4
         with:
-          name: inventaven-apk-firmado
-          path: android/app/build/outputs/apk/release/inventaven-v0.3.3.apk
+          name: inventaven-apk
+          path: android/app/build/outputs/apk/debug/inventaven-v0.3.6.apk
