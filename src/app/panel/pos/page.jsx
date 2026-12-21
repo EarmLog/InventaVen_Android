@@ -1,4 +1,5 @@
 "use client";
+import EscanerListener from "./EscanerListener";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -403,6 +404,12 @@ export default function PaginaPOS() {
 
   return (
     <div className="space-y-4 pb-10">
+      <EscanerListener onAgregarCodigo={(codigo) => {
+        setBusqueda(codigo);
+        // Intentar agregar al carrito si coincide con algun producto exacto
+        const prod = activos.find(p => p.sku === codigo || p.codigoBarra === codigo);
+        if (prod) alTocarProducto(prod);
+      }} />
       <div className="space-y-3">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight">Punto de venta</h1>
